@@ -1,0 +1,17 @@
+function doGet(e) {
+  return ContentService.createTextOutput("OK");
+}
+
+function doPost(e) {
+  var sheet = SpreadsheetApp.getActiveSpreadsheet().getActiveSheet();
+  var data = JSON.parse(e.postData.contents);
+  sheet.appendRow([
+    data.fecha,
+    data.hora,
+    data.turno,
+    data.maquina,
+    data.accion,
+    data.operario
+  ]);
+  return ContentService.createTextOutput("OK");
+}
